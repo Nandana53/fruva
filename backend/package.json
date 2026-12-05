@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "engines": { "node": ">=22.13" },
-  "scripts": { "dev": "node --watch server.js", "start": "node server.js", "seed": "node db.js --reset" },
+  "scripts": { "dev": "node --env-file=../.env --watch server.js", "start": "node --env-file-if-exists=../.env server.js", "seed": "node --env-file-if-exists=../.env db.js --reset" },
   "dependencies": { "cors": "^2.8.5", "express": "^4.21.2" }
 }

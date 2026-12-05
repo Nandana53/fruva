@@ -6,7 +6,7 @@ Requires Node.js 22.13 or newer (the backend uses the built-in `node:sqlite`).
 
     cd backend
     npm install
-    npm run dev          # http://localhost:5000/api, prints the admin key
+    npm run dev          # http://localhost:5000/api
 
     cd frontend
     npm install
@@ -14,6 +14,14 @@ Requires Node.js 22.13 or newer (the backend uses the built-in `node:sqlite`).
 
 `npm run seed` in `backend` wipes orders and carts and restores stock.
 Set `ADMIN_KEY` to keep the same admin key between restarts.
+
+## Environment variables
+
+The project-root `.env` file is used for local development. It is ignored by Git, so do not commit it. `.env.example` documents the variables for a fresh checkout. The backend scripts load the root file, and Vite reads its `VITE_API_URL` value.
+
+Vercel does not use this local `.env` file for deployments. Set the Vercel project's root directory to `frontend`, then add `VITE_API_URL` under **Settings → Environment Variables**. Its value should be your deployed API URL ending in `/api`, such as `https://your-api.example.com/api`. Redeploy after saving the variable.
+
+The API must run separately on a Node host with persistent storage for SQLite. In that host's environment settings, set `DB_FILE` to a file on its persistent disk, `CORS_ORIGIN` to the deployed frontend origin, and `ADMIN_KEY` to a production secret. Do not expose backend secrets with `VITE_` variables.
 
 ## If port 5000 is busy (common on macOS because of AirPlay Receiver)
 Start the backend with `PORT=5050 npm run dev`, and the frontend with
